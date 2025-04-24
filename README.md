@@ -4,6 +4,11 @@ This is meant to be a modding framework for the game Terra Invicta aiming to pro
 
 ## Requirements
 
+Before starting with the API, I expect that you already have unity mod manager insalled and also have asset bundles set up in unity. If you don't know how to do that, you can learn how to do it here https://github.com/TROYTRON/ti-mods. I also expect that you know the basics of json editing and code modding for terra invicta.
+
 ## Recommended tools
+
+AssetRipper(https://github.com/AssetRipper/AssetRipper)
+- used in order to convert unity bundles to unity projetcs which is helpful to look into how the devs set up different gameobjects like ships
 
 ## How to use
