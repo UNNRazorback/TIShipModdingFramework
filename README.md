@@ -8,7 +8,18 @@ Before starting with the API, I expect that you already have unity mod manager i
 
 ## Recommended tools
 
-AssetRipper(https://github.com/AssetRipper/AssetRipper)
-- used in order to convert unity bundles to unity projetcs which is helpful to look into how the devs set up different gameobjects like ships
+[AssetRipper](https://github.com/AssetRipper/AssetRipper) - used in order to convert unity bundles to unity projetcs which is helpful to look into how the devs set up different gameobjects like ships
+
+There is also a custom unity editor script to speed up adding scripts to ship gameobjects, more on that later.
 
 ## How to use
+
+### Extracting terra invicta ship file
+
+### Setting up the ship for the ship mod
+
+### Setting up the framework dll for visual studio
+
+### Adding the ship through visual studio
+
+### Adding custom weapon locations
