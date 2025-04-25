@@ -2,6 +2,10 @@
 
 This is meant to be a modding framework for the game Terra Invicta aiming to provide functionally to add custom ships into the game
 
+## Free to use
+
+This code and framework is free to use however you like without the need to ask for permission. Feel free to fork it or use this code on your own projects
+
 ## Requirements
 
 Before starting with the API, I expect that you already have unity mod manager insalled and also have asset bundles set up in unity. If you don't know how to do that, you can learn how to do it here https://github.com/TROYTRON/ti-mods. I also expect that you know the basics of json editing and code modding for terra invicta.
