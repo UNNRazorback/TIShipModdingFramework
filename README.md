@@ -21,7 +21,7 @@ There is also a custom unity editor script to speed up adding scripts to ship ga
 ### Extracting terra invicta ship file
 
 ### Setting up the ship for the ship mod in unity
-####Collisions
+#### Collisions
 The way that collisions work is that they use they collide in a speficic layer. In order to get it to detect the collisions, on the object you want your collisions to happen ( in this case an object called INSERT OBJECT NAME ) and then go to layer + add new layer and in layer 17 you need to add a layer called Hurtbox, then just select that layer for the parts of the ship you want to have collisions on such as the drive
 
 ### Setting up the framework dll for visual studio
