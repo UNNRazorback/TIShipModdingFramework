@@ -40,11 +40,15 @@ namespace ShipModdingFramework
                         // set damage layer
                         Main.mod.Logger.Log("Setting damage layer");
                         //grab the damage layer script from the ships gameobjects
-                        __instance.damageLayer = __instance.GetComponent<DamageLayer>();
+                        __instance.damageLayer = __instance.gameObject.GetComponent<DamageLayer>();
+                        if (__instance.damageLayer != null)
+                            Main.mod.Logger.Log("Succesfully set damage layer");
+                        else
+                            Main.mod.Logger.Log("could not set damage layer");
                     }
                 }
 
-                return false;
+                return true;
             }
         }
 
