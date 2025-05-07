@@ -43,6 +43,7 @@ What you need to do know is press the 'Select Folder' button and navigate to the
 
 In order to open the exported project in unity just open unity hub then click on the 'Add' -> 'Add from disk' Button
 ![image](https://github.com/user-attachments/assets/de3e7afa-2503-4787-ba6b-ca271846a906)
+
 After doing that just navigate to the exported folder location which the folder should be called 'ExportedProject' and click 'open' (feel free to rename this folder to something more managable such as 'Terra Invicta Ships').
 You should now be able to open the ships folder
 
