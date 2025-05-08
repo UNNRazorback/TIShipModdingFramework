@@ -47,9 +47,26 @@ In order to open the exported project in unity just open unity hub then click on
 After doing that just navigate to the exported folder location which the folder should be called 'ExportedProject' and click 'open' (feel free to rename this folder to something more managable such as 'Terra Invicta Ships').
 You should now be able to open the ships folder
 
-### Setting up the ship for the ship mod in unity
-
 #### Prepping the model
+
+In order to set for the model you need to have at Least 2 separate objects for the ship, one for the drive and another one for the rest of the ship.
+![image](https://github.com/user-attachments/assets/5b853921-d862-44b7-852e-371ebde09561)
+
+This is an image showcasnig what I am talking about, The drive object is split from the rest of the ship, further more there are 2 separate objects, one called bridge and another one called crew. However I am mainly doing it because that is how the devs went about it. 
+I imagine this was to make it so that the different ships object could be detached when the ship was destroyed but I not sure. I also think that separating the objects means that the damaged effect is applied to the model that the game object collided with rather than 
+the entire ship.
+
+After the model is set up, you can get it ready for export in unity. What i would recommend is making it so that for unity the ship size is 1,1,1. You can do this by hitting control A and 'All Transforms'. 
+Another thing you need to make sure when exporting the blender model is that the split gameobjects have the origin correctly set up. In this case I want the origin to be on the middle of the ship ( as shown in the image)
+![image](https://github.com/user-attachments/assets/8d7d62d6-855d-49b5-91de-d59f228b564c)
+
+However the drive objects origin isnt set up to be on the same position as the ships origin, In order to fix this you have to select the center object with the origin and hit f3 and then search for 'cursor to select it'. After selecting it, just select the drive object, hit f3 again and search for 'origin to cursor'
+
+![Changing origin on model ](https://github.com/user-attachments/assets/31846799-d628-49b6-a7f2-1f31af675445)
+
+You should now be able to export each blender model to unity, I would recommend you exporting it as an FBX.
+
+### Setting up the ship for the ship mod in unity
 
 #### Setting up the mod project
 
