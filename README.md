@@ -73,12 +73,12 @@ You should now be able to export each blender model to unity, I would recommend 
 #### Moving the files
 Open your modded unity project as well as the extracted terra invicta ships folder in unity.
 Make sure to copy this folders from the extracted terra invicta ships folder into your modded project (you put it in a folder called whatever you want, in this case I called it Base Game Items):
--AnimationClip folder
--AnimatorController folder
--Avatar folder
--Scripts folder
--base_medium, base_normal, small_laser_battery_0, small_laser_cannon_0 files
--all of the radiator materials and textures and put it in a folder called "Radiators"
+- AnimationClip folder
+- AnimatorController folder
+- Avatar folder
+- Scripts folder
+- base_medium, base_normal, small_laser_battery_0, small_laser_cannon_0 files
+- all of the radiator materials and textures and put it in a folder called "Radiators"
 
 After moving the folders the project should look something like this 
 ![image](https://github.com/user-attachments/assets/930f9af2-9d3d-42a2-a6ac-80c2beedd2f6)
