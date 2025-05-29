@@ -9,7 +9,8 @@ This code and framework is free to use however you like without the need to ask 
 ## Requirements
 
 - It is expect that you already have unity mod manager insalled in Terra Invicta and also have asset bundles as well as the unity project for the mod set up in unity. If you don't know how to do that, you can learn how to do it here https://github.com/TROYTRON/ti-mods. 
-- It is also expected that you know the basics of json editing and code modding for terra invicta and that you have the json file for the custom ship set up.
+- It is also expected that you know the basics of json editing and code modding for terra invicta
+- it is expected that you have the TIShipHull.json template file set up to handle custom ships in your mod project
 - It is also expected that you know the basics of code modding and have a visual studio project set up 
 - It is also expected that you have asset ripper installed for this guide
 
@@ -83,16 +84,12 @@ Make sure to copy this folders from the extracted terra invicta ships folder int
 After moving the folders the project should look something like this 
 ![image](https://github.com/user-attachments/assets/930f9af2-9d3d-42a2-a6ac-80c2beedd2f6)
 
+#### Adding the ship
+After setting up the project, we got to add the ship gameobject. In order to do this you take the base game ship you want to use ( in this case a montior ) from the exported terra invicta ships project and you move it to your current game project. You can put it into a folder called something like "Base Ships"
 
- 
+##### Weapons
 
-
-
-#### Adding the scripts
-
-#### Weapons
-
-#### Setting Collisions
+##### Setting Collisions
 The way that collisions work is that they use they collide in a speficic layer. In order to get it to detect the collisions, on the object you want your collisions to happen ( in this case an object called INSERT OBJECT NAME ) and then go to layer + add new layer and in layer 17 you need to add a layer called Hurtbox, then just select that layer for the parts of the ship you want to have collisions on such as the drive
 
 ### Adding the ship through visual studio
