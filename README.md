@@ -96,8 +96,10 @@ The first thing you should do is make it so the ship is not a prefab. In order t
 
 After doing that you should rename the ship gameobject to the name of the ship that you have in the json file, for my case it is called "ExampleShip". After doing this steps it should look something like this.
 ![image](https://github.com/user-attachments/assets/0a1739b4-ea26-49e8-9024-42562c94a41e)
-
+a
 ###### Drive
+
+####### Setting up the drive in the ship gameObject
 
 After unpacking the ship, you now have to add the custom ship models that you exported into the ship. The first thing you should add is the model for the drive into the mesh material as well as adding the models material to the drives material game object shown in the GIF below.
 ![ezgif-235df6f80a66df-1](https://github.com/user-attachments/assets/8cf0c03a-2ee3-415b-b659-e0ee8865f207)
@@ -105,6 +107,10 @@ After unpacking the ship, you now have to add the custom ship models that you ex
 After changing the model, you should move the collider so that it fits your new model, as well as moving the children game objects to the thruster position. The last thing you got to do is add a gameobject to the thruster point, the game object should have a particle system and this will be used in order to 
 have the main thruster effect on the ship, the final set up of the drive should look something like the image below
 ![image](https://github.com/user-attachments/assets/9b6ec282-f6b0-4a89-aa41-af4c27b5ce2e)
+
+####### Setting up the separate drive
+You also need a separate drive game object, the game object only needs the model of the drive and thats it. After choosing the name you just got to make it a prefab and set it to be used for the asset bundle, the drive object should look something like the image below
+![image](https://github.com/user-attachments/assets/f237e29f-c768-4dcf-b717-fdca0e0d365a)
 
 
 ###### Hull elements
@@ -126,23 +132,40 @@ In order to make sure that the collisions work, you need to add a new layer on l
 If you want to have the radiators be visible on the ship, you got to go to each radiator game object and replace the mesh and textures of it with the ones you extracted from the unity exported project, you got to do it for both the Earth_[RadiatorName]_Radiator and Earth_[RadiatorName]_Radiator_Destroyed game object. After doing that, it should look something like this 
 ![image](https://github.com/user-attachments/assets/42eff386-2d29-4eb9-ac74-a44654678005)
 
+####### Explosion Prefab
+The final thing that you need is just a prefab for the explosion which will be used in the code, simply make a 3D cube and call it "explosion_prefab" then just add it to the prefabs folder and set the asset bundle for it 
+
 ###### Vector thrusters
 
 The only thing you need to do with the Vector thruster game objects is move them to the spot you want the rcs thrusters that you want them to be at.
 
 ###### Weapons
 
-###### Making them visisble
+####### Making them visisble
 
-The first thing you got to do is make it so that the weapons are visisble, in order to do that 
+The first thing you got to do is make it so that the weapons are visisble, in order to do that you to move the mesh renderer and the material for the weapons with the base_weapon and the laser battery that you transferred from the exported project. This is shown in the GIF below
+![ezgif-2975f1e12c0153](https://github.com/user-attachments/assets/f83c3bd7-30c1-466a-aaa8-d3aa13a39d62)
+
+####### How the weapons work
+The way that the weapon works in game is that a hull weapon is composed of two weapon game objects, one "Dorsal" weapon and one "Ventral" weapon, this means that you need at least 2 weapon game objects for the ship ( if you have a hull component), they also need to include the name "Dorsal" and "Ventral" in the name otherwise the code will break. For nose weapons it works differently as you can have one nose weapon, the only requirement is that it has "Nose" in the name
+
+####### Adding more weapons
+
+In my json object, I have 5 hull components, this means i need to add 2 more weapon game objects ( one ventral and one dorsal ), i can easily do this by copying and pasting the weapon gameobjects and moving them to where i want to the position i want to have them in. The weapons should end up like the image below.
+![image](https://github.com/user-attachments/assets/2c1dc6ad-e612-4a10-8fcc-c4236af127d1)
 
 
-###### How the weapons work
+###### Finishing the ship set up
 
+Finally you can now make the ship a prefab and set up the asset bundle. The folder for the prefabs should look something like this.
+![image](https://github.com/user-attachments/assets/02623504-8692-4b40-9b7f-cae3325cb763)
 
-###### Adding more weapons
+You can now export the asset bundle and move the files into your mod project. The modded folder should look something according to the image below
+![image](https://github.com/user-attachments/assets/e5b21f07-6e4d-47c6-866c-1f8a70479260)
 
 ### Adding the ship through visual studio
+
+After setting up the ship in unity, we can now make it so that the 
 
 #### referencing the framework dll
 
