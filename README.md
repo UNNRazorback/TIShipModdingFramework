@@ -92,10 +92,36 @@ For the example ship I copied a monitor template for the TIShipHull json file, t
 ![image](https://github.com/user-attachments/assets/e9e487b1-544b-42ae-80a3-c7ac0bf5db3b)
 
 ##### Customizing the ship
+The first thing you should do is make it so the ship is not a prefab. In order to do that you just right click on the ships game object -> prefab -> unpack completely. This makes it so we are able to modify the base ship to the one we want.
+
+After doing that you should rename the ship gameobject to the name of the ship that you have in the json file, for my case it is called "ExampleShip". After doing this steps it should look something like this.
+![image](https://github.com/user-attachments/assets/0a1739b4-ea26-49e8-9024-42562c94a41e)
+
+###### Drive
+
+After unpacking the ship, you now have to add the custom ship models that you exported into the ship. The first thing you should add is the model for the drive into the mesh material as well as adding the models material to the drives material game object shown in the GIF below.
+![ezgif-235df6f80a66df-1](https://github.com/user-attachments/assets/8cf0c03a-2ee3-415b-b659-e0ee8865f207)
+
+After changing the model, you should move the collider so that it fits your new model, as well as moving the children game objects to the thruster position. The last thing you got to do is add a gameobject to the thruster point, the game object should have a particle system and this will be used in order to 
+have the main thruster effect on the ship
+
+###### Hull elements
+
+Now in order to add the other elements of the ship you should navigate to a child gameobject called Hull_(ship class that you copied from ie: 'Hull_Monitor') and rename it to 'Hull'. After renaming it, delete all of the children of that gameobject, after doing that it should look something like the image below
+![image](https://github.com/user-attachments/assets/009e3c8d-c90b-4bc2-97a5-02680b35e998)
+
+You can now add the hull parts that you want for your ship inside of the Hull gameobject, after doing that you need to add a collider in order to make it so it can have detect collisions.
 
 
 
-##### Weapons
+###### Radiators
+
+If you want to have the radiators be visible on the ship, you got to go to each radiator game object and replace the mesh and textures of it with the ones you extracted from the unity exported project, you got to do it for both the Earth_[RadiatorName]_Radiator and Earth_[RadiatorName]_Radiator_Destroyed game object. After doing that, it should look something like this 
+![image](https://github.com/user-attachments/assets/42eff386-2d29-4eb9-ac74-a44654678005)
+
+###### Vector thrusters
+
+###### Weapons
 
 ##### Setting Collisions
 The way that collisions work is that they use they collide in a speficic layer. In order to get it to detect the collisions, on the object you want your collisions to happen ( in this case an object called INSERT OBJECT NAME ) and then go to layer + add new layer and in layer 17 you need to add a layer called Hurtbox, then just select that layer for the parts of the ship you want to have collisions on such as the drive
