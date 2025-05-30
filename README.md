@@ -69,8 +69,6 @@ You should now be able to export each blender model to unity, I would recommend 
 
 ### Setting up the ship for the ship mod in unity
 
-#### Setting up the mod project
-
 #### Moving the files
 Open your modded unity project as well as the extracted terra invicta ships folder in unity.
 Make sure to copy this folders from the extracted terra invicta ships folder into your modded project (you put it in a folder called whatever you want, in this case I called it Base Game Items):
@@ -85,7 +83,17 @@ After moving the folders the project should look something like this
 ![image](https://github.com/user-attachments/assets/930f9af2-9d3d-42a2-a6ac-80c2beedd2f6)
 
 #### Adding the ship
-After setting up the project, we got to add the ship gameobject. In order to do this you take the base game ship you want to use ( in this case a montior ) from the exported terra invicta ships project and you move it to your current game project. You can put it into a folder called something like "Base Ships"
+
+##### Initial set up
+
+After setting up the project, we got to add the ship gameobject. In order to do this you take the base game ship you want to use ( in this case a montior ) from the exported terra invicta ships project and you move it to your current game project. You can put it into a folder called something like "Base Ships".
+
+For the example ship I copied a monitor template for the TIShipHull json file, this means that I will be dragging the Monitor ship game object into my mod project. After putting it into the unity scene, it should look something like the image below
+![image](https://github.com/user-attachments/assets/e9e487b1-544b-42ae-80a3-c7ac0bf5db3b)
+
+##### Customizing the ship
+
+
 
 ##### Weapons
 
