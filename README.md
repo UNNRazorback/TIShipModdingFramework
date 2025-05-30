@@ -143,7 +143,8 @@ The only thing you need to do with the Vector thruster game objects is move them
 
 ####### Making them visisble
 
-The first thing you got to do is make it so that the weapons are visisble, in order to do that you to move the mesh renderer and the material for the weapons with the base_weapon and the laser battery that you transferred from the exported project. This is shown in the GIF below
+The first thing you got to do is make it so that the weapons are visible, in order to do that you to move the mesh renderer and the material for the weapons with the base_weapon and the laser battery that you transferred from the exported project. This is shown in the GIF below
+
 ![ezgif-2975f1e12c0153](https://github.com/user-attachments/assets/f83c3bd7-30c1-466a-aaa8-d3aa13a39d62)
 
 ####### How the weapons work
@@ -152,23 +153,106 @@ The way that the weapon works in game is that a hull weapon is composed of two w
 ####### Adding more weapons
 
 In my json object, I have 5 hull components, this means i need to add 2 more weapon game objects ( one ventral and one dorsal ), i can easily do this by copying and pasting the weapon gameobjects and moving them to where i want to the position i want to have them in. The weapons should end up like the image below.
+
 ![image](https://github.com/user-attachments/assets/2c1dc6ad-e612-4a10-8fcc-c4236af127d1)
 
 
 ###### Finishing the ship set up
 
-Finally you can now make the ship a prefab and set up the asset bundle. The folder for the prefabs should look something like this.
-![image](https://github.com/user-attachments/assets/02623504-8692-4b40-9b7f-cae3325cb763)
 
-You can now export the asset bundle and move the files into your mod project. The modded folder should look something according to the image below
+
+
+Finally you can now make the ship a prefab and set up the asset bundle. The folder for the prefabs should look something like this.
+
+![image](https://github.com/user-attachments/assets/02623504-8692-4b40-9b7f-cae3325cb763)
+You can now export the asset bundle and move the files into your mod project. The modded folder should look something according to the image below.
+
 ![image](https://github.com/user-attachments/assets/e5b21f07-6e4d-47c6-866c-1f8a70479260)
+
+After exporting the asset bundle the only thing you have to do now is reference the ship gameboject in the json file, you do that by changing the variables on the ModelResorce part of the json file. It should end up looking something like this:
+
+![image](https://github.com/user-attachments/assets/9ffd657d-cf82-4939-b6f1-2b535cfd7eb5)
+
 
 ### Adding the ship through visual studio
 
-After setting up the ship in unity, we can now make it so that the 
+After setting up the ship in unity, we can now start setting up the code project, Before we begin it is expected that you already have a visual studio project made ( targeting the .net 4.7.8 framework ) with the project set up for harmony and that the ModInfo is set up for code modding.
 
 #### referencing the framework dll
 
+In order to reference the framework, you first have to download it from the releases page and move it to the mod folder then just add it as a reference. ***Make sure that you reference the ShipModdingFramework.dll from your mod folder and not the one from the Framework Mod***.
+
 #### adding the ship through code
 
+In order to make it so that the framework is able to take in your ship, you got to write the following like into the Load method.
+
+![image](https://github.com/user-attachments/assets/c66cc2d6-2cdf-4fab-b66e-42e35a6971c0)
+
+The function 'AddHull' takes in 3 arguments, the first argument being the mod build name of your mod from the unity project ( in this case 'exampleshipsmod' ) the second one being the name of the ship gameobject that you want to add ( in this case being 'ExampleShip' ) and finally, it takes the name of the separate drive gameobject ( in this case being 'ExampleShip_Drive' ) 
+
 #### Adding custom weapon locations
+
+If you want to have different weapon slots than the base game ships then you got to code it so that the code is able to support it. 
+
+You can do this by first making a new c# script called something like 'CustomWeaponLocation'. After adding in the class to got to put the following prefix:
+
+```
+
+  //using Monitor controller since the ExampleShip was copied from a monitor, if it was a destroyer it would patch the DestroyerController.SlotToWeaponMountIndex function
+  [HarmonyDebug]
+  [HarmonyPatch(typeof(MonitorController), nameof(MonitorController.SlotToWeaponMountIndex))]
+  public class MonitorControllerPatch
+  {
+
+      public static bool Prefix(MonitorController __instance, ref int __result, int slot, Mount mount)
+      {
+
+          // checks that it is the ship I am looking for
+          if (__instance.name.Contains("ExampleShip"))
+          {
+              //Switch statement to determine which slot is coming from
+              switch (slot)
+              {
+                  //The number in the case is taken from the index of the hull weapon position in the json file (starting from 0). 
+                  case 7:
+                      //The result variable takes in the index of the weapon gameobject I want, in this case, 0 as it is the first weapon
+                      __result = 0;
+                      break;
+                  case 9:
+                      __result = 1;
+                      break;
+                  case 10:
+                      __result = 2;
+                      break;
+                  case 12:
+                      __result = 3;
+                      break;
+                  case 13:
+                      __result = 4;
+                      break;
+              }
+
+              return false;
+          }
+
+          return true;
+      }
+
+  }
+}
+```
+
+You can copy and paste this code into your project and modify it to suit your needs. The only things that you need to modify are: The name of the ship, The function that your are patching ( ie: DestroyerController,BattleshipController ) and the case numbers as well as the result number variables. 
+
+#### Adding more ships
+
+To add more ships you just got to do the same set up in unity ( without creating a new project ) and then just do the ClassReferences.AddHull() function again. If you need custom weapon locations on both then you just got to change the prefix to accomodate the ship class and if it is the same, just copy paste the if statement and change the values to be the ones needed for your ship.
+
+####  Finishing the set up
+
+Finally you can now build the project and move it to your mod project, making sure that it is referenced in the ModInfo.json file. 
+
+### Result
+
+Terra invicta should now be able to handle your custom ship ! 
+
