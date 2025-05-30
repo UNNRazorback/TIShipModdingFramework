@@ -103,7 +103,9 @@ After unpacking the ship, you now have to add the custom ship models that you ex
 ![ezgif-235df6f80a66df-1](https://github.com/user-attachments/assets/8cf0c03a-2ee3-415b-b659-e0ee8865f207)
 
 After changing the model, you should move the collider so that it fits your new model, as well as moving the children game objects to the thruster position. The last thing you got to do is add a gameobject to the thruster point, the game object should have a particle system and this will be used in order to 
-have the main thruster effect on the ship
+have the main thruster effect on the ship, the final set up of the drive should look something like the image below
+![image](https://github.com/user-attachments/assets/9b6ec282-f6b0-4a89-aa41-af4c27b5ce2e)
+
 
 ###### Hull elements
 
@@ -111,6 +113,11 @@ Now in order to add the other elements of the ship you should navigate to a chil
 ![image](https://github.com/user-attachments/assets/009e3c8d-c90b-4bc2-97a5-02680b35e998)
 
 You can now add the hull parts that you want for your ship inside of the Hull gameobject, after doing that you need to add a collider in order to make it so it can have detect collisions.
+
+####### Setting collisions
+
+In order to make sure that the collisions work, you need to add a new layer on layer 17 called "HurtBox" and add it to the hull game objects that you want to handle collisions, after applaying it it should look something like this 
+![image](https://github.com/user-attachments/assets/f03b6bdb-f782-4815-8cf7-9ff7ad0e650a)
 
 
 
@@ -121,10 +128,19 @@ If you want to have the radiators be visible on the ship, you got to go to each 
 
 ###### Vector thrusters
 
+The only thing you need to do with the Vector thruster game objects is move them to the spot you want the rcs thrusters that you want them to be at.
+
 ###### Weapons
 
-##### Setting Collisions
-The way that collisions work is that they use they collide in a speficic layer. In order to get it to detect the collisions, on the object you want your collisions to happen ( in this case an object called INSERT OBJECT NAME ) and then go to layer + add new layer and in layer 17 you need to add a layer called Hurtbox, then just select that layer for the parts of the ship you want to have collisions on such as the drive
+###### Making them visisble
+
+The first thing you got to do is make it so that the weapons are visisble, in order to do that 
+
+
+###### How the weapons work
+
+
+###### Adding more weapons
 
 ### Adding the ship through visual studio
 
