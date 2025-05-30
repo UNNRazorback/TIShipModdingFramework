@@ -255,4 +255,6 @@ Finally you can now build the project and move it to your mod project, making su
 ### Result
 
 Terra invicta should now be able to handle your custom ship ! 
+![image](https://github.com/user-attachments/assets/c8a739e2-4a10-40d7-99be-f86461c10868)
+
 
