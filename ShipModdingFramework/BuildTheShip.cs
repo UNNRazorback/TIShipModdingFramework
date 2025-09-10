@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using PavonisInteractive.TerraInvicta;
+using PavonisInteractive.TerraInvicta.Ship;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,8 +21,8 @@ namespace ShipModdingFramework
             public static bool Prefix(HumanShipController __instance, TISpaceShipTemplate ship)
             {
 
-                Harmony.DEBUG = true;
                 Main.mod.Logger.Log("building ship");
+                
                 if (ClassReferences.DoesShipHullsContainName(ship.hullName))
                 {
                     // finding hull model game object
@@ -216,16 +217,15 @@ namespace ShipModdingFramework
         {
             public static bool Prefix(ShipModelController __instance, TISpaceShipTemplate ship)
             {
-
-                Main.mod.Logger.Log("======== " + ship.hullName + " ========");
-
-                // set drive template
-                if (ship.driveTemplate != null)
+                if (ClassReferences.DoesShipHullsContainName(ship.hullName))
                 {
-                    Main.mod.Logger.Log("DRIVE TEMPLATE IS NOT NULL  ! ! !");
+                    Main.mod.Logger.Log("======== " + ship.hullName + " ========");
 
-                    if (ClassReferences.DoesShipHullsContainName(ship.hullName))
+                    // set drive template
+                    if (ship.driveTemplate != null)
                     {
+                        Main.mod.Logger.Log("DRIVE TEMPLATE IS NOT NULL  ! ! !");
+
                         // Change Thruster Value Here
                         Main.mod.Logger.Log("CHANGING THRUSTER VALUE !");
 
@@ -254,7 +254,7 @@ namespace ShipModdingFramework
                                 }
                             }
                         }
-                        
+
                         //setting drive model
                         if (gameObject == null)
                         {
@@ -286,38 +286,26 @@ namespace ShipModdingFramework
                         Main.mod.Logger.Log("Set Set Drive Fucntion");
 
                         __instance.thrusterModel.SetActive(true);
-
-
-
                     }
-                }
-                else
-                {
-                    if (ClassReferences.DoesShipHullsContainName(ship.hullName))
+                    else
                     {
                         Main.mod.Logger.Log("Drive template is null !! ! ! ! !");
                         Main.mod.Logger.Log("DRIVE NAME = " + ship.driveName);
                     }
 
-                }
-
-
-                if (ClassReferences.DoesShipHullsContainName(ship.hullName))
-                {
+                    //set the thruster value
                     FieldInfo fieldInfo = typeof(ShipModelController).GetField("thrusters", BindingFlags.NonPublic | BindingFlags.Instance);
                     if (fieldInfo != null)
                     {
                         int thrustersValue = (int)fieldInfo.GetValue(__instance);
                         fieldInfo.SetValue(__instance, 0);
                     }
+           
+                    if (ship.driveTemplate != null)
+                    {
+                        return false;
+                    }
                 }
-
-
-                if (ClassReferences.DoesShipHullsContainName(ship.hullName) && ship.driveTemplate != null)
-                {
-                    return false;
-                }
-
 
                 return true;
             }
@@ -332,7 +320,7 @@ namespace ShipModdingFramework
             public static bool Prefix(ShipModelController __instance, TIDriveTemplate drive, TIFactionState faction)
             {
 
-                //if the thruster count is 0 then we set it 
+                //add vector thrusters if it does not already exist
                 if (__instance.vectorThrusterGOs.Count() == 0)
                 {
                     Main.mod.Logger.Log("--------ADDING VECTOR THRUSTERS-------");

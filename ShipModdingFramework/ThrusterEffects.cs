@@ -25,11 +25,10 @@ namespace ShipModdingFramework
                 }
 
 
-                Main.mod.Logger.Log("GETTING THRUSTER FOR " + __instance.name);
-
+                
                 if (modded_ship)
                 {
-
+                    Main.mod.Logger.Log("GETTING THRUSTER FOR " + __instance.name);
                     // loop through all thursters and deactivate
                     foreach (GameObject child in __instance.thrusterLocations)
                     {
@@ -41,9 +40,6 @@ namespace ShipModdingFramework
                     }
 
                 }
-
-
-
 
                 return true;
             }

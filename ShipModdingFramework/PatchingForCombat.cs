@@ -52,6 +52,101 @@ namespace ShipModdingFramework
             }
         }
 
+        [HarmonyPatch(typeof(RadiatorVisController),nameof(RadiatorVisController.OnRadiatorRepaired))]
+        public class OnRadiatorRepairedPostFix
+        {
+            /// <summary>
+            /// This is a patch used to make sure that the radiatro builds properly
+            /// </summary>
+            /// <param name="__instance"></param>
+            /// <param name="radiatorsRetracted"></param>
+            /// <returns></returns>
+            public static bool Prefix(RadiatorVisController __instance)
+            {
+                Main.mod.Logger.Log("----Patching Radiators Repair----");
+                Main.mod.Logger.Log("Getting Ship human ship controller");
+
+
+                Main.mod.Logger.Log("GAMEOBJECT NAME = " + __instance.gameObject.transform.parent.name);
+
+
+
+
+                ShipHull hull = null;
+
+                bool hasShip = false;
+                //grab hull form class
+                for (int i = 0; i < ClassReferences.getShipHulls.Count; i++)
+                {
+                    Main.mod.Logger.Log("Looped through ship=" + ClassReferences.getShipHulls[i].getHullName);
+                    if (__instance.gameObject.transform.parent.name.ToLower().Contains(ClassReferences.getShipHulls[i].getHullName.ToLower()))
+                    {
+
+                        if (ClassReferences.getShipHulls[i] != null)
+                        {
+                            Main.mod.Logger.Log("setting hull reference");
+                            hull = ClassReferences.getShipHulls[i];
+                            Main.mod.Logger.Log("Grabbed hull" + hull.getHullName);
+                            hasShip = true;
+                        }
+                        else
+                        {
+                            Main.mod.Logger.Log("The ship hull does not exist !");
+                        }
+
+
+
+                    }
+
+                }
+                // this means that its a vanilla ship !
+                if (!hasShip)
+                {
+                    Main.mod.Logger.Log("Could not find ship!");
+                    return true;
+                }
+                    
+                    
+
+
+
+
+                // set gameobjects
+                Main.mod.Logger.Log("Loading radiator model assets");
+                GameObject intact_radiator_model = null;
+                GameObject destroyed_radiator_model = null;
+
+
+                // get the radiator model from the asset build
+                if (hasShip)
+                    intact_radiator_model = GameControl.assetLoader.LoadAsset<GameObject>(hull.getModBuildName + "/" + "radiator_model");
+                else
+                    Main.mod.Logger.Log("Could not grab intact radiator model");
+                if (hasShip)
+                    destroyed_radiator_model = GameControl.assetLoader.LoadAsset<GameObject>(hull.getModBuildName + "/" + "radiator_model");
+                else
+                    Main.mod.Logger.Log("Could not grab intact radiator model");
+
+                //set the radiator model
+                if (__instance.intactRadiatorModel == null)
+                {
+                    Main.mod.Logger.Log("Building intact radiator model");
+                    __instance.intactRadiatorModel = intact_radiator_model;
+                    return false;
+                }
+
+
+                if (__instance.destroyedRadiatorModel == null)
+                {
+
+                    Main.mod.Logger.Log("Building destroyed radiator model");
+                    __instance.destroyedRadiatorModel = destroyed_radiator_model;
+                    return false;
+                }
+
+                return true;
+            }
+        }
 
         [HarmonyPatch(typeof(RadiatorVisController), nameof(RadiatorVisController.OnRadiatorDestroyed))]
         public class OnRadiatorDestroyedPostFix
@@ -77,12 +172,6 @@ namespace ShipModdingFramework
 
                 bool hasShip = false;
                 //grab hull form class
-                Main.mod.Logger.Log("Locating ship from list");
-                if (ClassReferences.getShipHulls.Count == 0)
-                    Main.mod.Logger.Log("List is empty !");
-
-                Main.mod.Logger.Log("Getship hulls count =" + ClassReferences.getShipHulls.Count);
-
                 for(int i = 0; i < ClassReferences.getShipHulls.Count; i++)
                 {
                     Main.mod.Logger.Log("Looped through ship=" + ClassReferences.getShipHulls[i].getHullName);
@@ -108,9 +197,12 @@ namespace ShipModdingFramework
                 }
                 // this means that its a vanilla ship !
                 if (!hasShip)
+                {
                     Main.mod.Logger.Log("Could not find ship!");
-                
-                
+                    return true;
+                }
+
+
 
 
                 // set gameobjects
@@ -119,6 +211,7 @@ namespace ShipModdingFramework
                 GameObject destroyed_radiator_model = null;
                 GameObject explosion_prefab = null;
 
+                // get the radiator model from the asset build
                 if (hasShip)
                     intact_radiator_model = GameControl.assetLoader.LoadAsset<GameObject>(hull.getModBuildName + "/" + "radiator_model");
                 else
@@ -132,7 +225,7 @@ namespace ShipModdingFramework
                 else
                     Main.mod.Logger.Log("Could not grab intact radiator model");
 
-
+                //set the radiator model
                 if (__instance.intactRadiatorModel == null)
                 {
                     Main.mod.Logger.Log("Building intact radiator model");
