@@ -28,6 +28,7 @@ namespace ShipModdingFramework
                 
                 if (modded_ship)
                 {
+ 
                     Main.mod.Logger.Log("GETTING THRUSTER FOR " + __instance.name);
                     // loop through all thursters and deactivate
                     foreach (GameObject child in __instance.thrusterLocations)
@@ -35,6 +36,7 @@ namespace ShipModdingFramework
 
                         // activate thruster particle effect
                         Main.mod.Logger.Log("GOT THRUSTER OBJECT");
+                       
                         if (child.transform.GetChild(0) != null)
                             child.transform.GetChild(0).gameObject.SetActive(true);
                     }

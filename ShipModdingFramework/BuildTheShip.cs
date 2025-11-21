@@ -319,9 +319,22 @@ namespace ShipModdingFramework
         {
             public static bool Prefix(ShipModelController __instance, TIDriveTemplate drive, TIFactionState faction)
             {
+                bool modded = false;
+                //if it is a vanilla ship
+                for(int i = 0; i < ClassReferences.getShipHulls.Count; i++)
+                {
+                    if (__instance.name.Contains(ClassReferences.getShipHulls[i].getHullName))
+                        modded = true;
+                }
 
+                if (!modded)
+                    return false;
+
+                Main.mod.Logger.Log("---- VECTOR THRUSTERS ---");
+                Main.mod.Logger.Log("SHIP NAME = " + __instance.name);
+                Main.mod.Logger.Log("IS MODDED SHIP? = " + modded);
                 //add vector thrusters if it does not already exist
-                if (__instance.vectorThrusterGOs.Count() == 0)
+                if (__instance.vectorThrusterGOs.Count() == 0 && modded == true)
                 {
                     Main.mod.Logger.Log("--------ADDING VECTOR THRUSTERS-------");
                     foreach (Transform child in __instance.transform)
@@ -329,7 +342,9 @@ namespace ShipModdingFramework
                         if (child.gameObject.name.Contains("Vector"))
                         {
                             Main.mod.Logger.Log("   -added vector thruster");
-                            __instance.vectorThrusterGOs = __instance.vectorThrusterGOs.Append(child.gameObject).ToArray();
+                            //Check if the mode is Cinematic or realistic
+                            __instance.vectorThrusterGOs.Add(child.gameObject);
+ 
                         }
 
 
