@@ -17,6 +17,9 @@ namespace ShipModdingFramework
             get { return shipHulls; }
         }
 
+
+
+
         /// <summary>
         /// Adds a ship hull to the class references list
         /// </summary>

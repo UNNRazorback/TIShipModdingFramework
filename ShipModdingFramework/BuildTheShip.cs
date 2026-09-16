@@ -20,9 +20,6 @@ namespace ShipModdingFramework
         {
             public static bool Prefix(HumanShipController __instance, TISpaceShipTemplate ship)
             {
-
-                Main.mod.Logger.Log("building ship");
-                
                 if (ClassReferences.DoesShipHullsContainName(ship.hullName))
                 {
                     // finding hull model game object
@@ -158,6 +155,8 @@ namespace ShipModdingFramework
 
                     }
 
+                    if(__instance.destructionEffectController == null)
+                        __instance.destructionEffectController = __instance.GetComponentInChildren<AbstractEffectController>();
 
 
 
@@ -237,8 +236,6 @@ namespace ShipModdingFramework
                         //get the hull for the name ! 
                         hull = ClassReferences.getShipHulls[ClassReferences.GetShipHullFromName(ship.hullName)];
 
-                        GameObject gameObject = GameControl.assetLoader.LoadAsset<GameObject>(hull.getHullName + "/Drive");
-                        // basic drive object
 
                         String drive_name_string = hull.getDriveName;
                         //sets thruster locations
@@ -255,11 +252,6 @@ namespace ShipModdingFramework
                             }
                         }
 
-                        //setting drive model
-                        if (gameObject == null)
-                        {
-                            Main.mod.Logger.Log("Drive Game Object does not exist ! ! ! ! !");
-                        }
                         if (__instance.thrusterModel == null)
                         {
                             Main.mod.Logger.Log("THRUSTER MODEL IS NULL");
@@ -332,7 +324,6 @@ namespace ShipModdingFramework
 
                 Main.mod.Logger.Log("---- VECTOR THRUSTERS ---");
                 Main.mod.Logger.Log("SHIP NAME = " + __instance.name);
-                Main.mod.Logger.Log("IS MODDED SHIP? = " + modded);
                 //add vector thrusters if it does not already exist
                 if (__instance.vectorThrusterGOs.Count() == 0 && modded == true)
                 {

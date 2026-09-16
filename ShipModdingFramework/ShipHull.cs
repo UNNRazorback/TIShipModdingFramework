@@ -26,6 +26,8 @@ namespace ShipModdingFramework
             get { return this.hullName; }
         }
 
+        bool containsWeaponExplosionParticle = false;
+
         /// <summary>
         /// Initializes the ShipHull class
         /// </summary>
